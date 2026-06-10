@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    /* Reset — removes default browser spacing */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Full page background with animated gradient orbs */
+    body {
+      min-height: 100vh;
+      background: #050a14;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #e8eaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Glowing background orbs — pure CSS, no images */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    /* Each orb has a different color, size, position, and drift timing */
+    .orb-1 { width: 500px; height: 500px; background: #5b30f6; top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: #00d4ff; bottom: -80px; right: -80px; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: #ff3cac; top: 40%; left: 60%; animation-delay: -8s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* The glass card — sits on top of the orbs */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(560px, 92vw);
+      padding: 56px 52px;
+      /* Glassmorphism: semi-transparent white bg + blur of what's behind it */
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      text-align: center;
+    }
+
+    /* Small label above the main headline */
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #00d4ff;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+
+    /* Main headline */
+    h1 {
+      font-size: clamp(36px, 6vw, 58px); /* scales with viewport */
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      /* Gradient text effect */
+      background: linear-gradient(135deg, #ffffff 0%, #a78bfa 60%, #00d4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Supporting paragraph */
+    .subtext {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(232, 234, 240, 0.65);
+      margin-bottom: 40px;
+    }
+
+    /* Email input row */
+    .notify-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .notify-form input {
+      flex: 1;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      color: #e8eaf0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .notify-form input::placeholder { color: rgba(232, 234, 240, 0.3); }
+    .notify-form input:focus { border-color: rgba(0, 212, 255, 0.5); }
+
+    /* Notify button */
+    .notify-form button {
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #5b30f6, #00d4ff);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .notify-form button:hover  { opacity: 0.88; }
+    .notify-form button:active { transform: scale(0.97); }
+
+    /* Countdown timer row */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .time-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .time-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 32px;
+      font-weight: 400;
+      /* Glass pill behind each number */
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 18px;
+      min-width: 72px;
+      text-align: center;
+      color: #fff;
+    }
+    .time-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(232, 234, 240, 0.4);
+    }
+
+    /* Divider line */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 28px;
+    }
+
+    /* Bottom social links row */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .socials a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(232,234,240,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .socials a:hover { color: #00d4ff; }
+
+    /* Mobile: stack the form vertically */
+    @media (max-width: 480px) {
+      .card { padding: 40px 28px; }
+      .notify-form { flex-direction: column; }
+      .countdown { gap: 14px; }
+      .time-value { font-size: 24px; min-width: 58px; padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Main glass card -->
+  <div class="card">
+
+    <p class="eyebrow">// something is loading</p>
+
+    <h1>We're Building<br/>The Future</h1>
+
+    <p class="subtext">
+      Something powerful is on its way. Drop your email and be the first to know when we launch.
+    </p>
+
+    <!-- Countdown timer (counts down 30 days from now) -->
+    <div class="countdown">
+      <div class="time-block"><span class="time-value" id="days">00</span><span class="time-label">Days</span></div>
+      <div class="time-block"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
+      <div class="time-block"><span class="time-value" id="mins">00</span><span class="time-label">Mins</span></div>
+      <div class="time-block"><span class="time-value" id="secs">00</span><span class="time-label">Secs</span></div>
+    </div>
+
+    <!-- Email capture form -->
+    <div class="notify-form">
+      <input type="email" placeholder="your@email.com" />
+      <button>Notify me</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Footer links -->
+    <div class="socials">
+      <a href="#">Twitter</a>
+      <a href="#">GitHub</a>
+      <a href="#">Discord</a>
+    </div>
+
+  </div>
+
+  <script>
+    // Set a launch date 30 days from today
+    const launch = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
+    // This function runs every second to update the countdown
+    function tick() {
+      const diff = launch - Date.now(); // milliseconds remaining
+      if (diff <= 0) return; // stop if already launched
+
+      // Convert milliseconds into days, hours, minutes, seconds
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      // Pad with leading zero so "5" becomes "05"
+      document.getElementById('days').textContent  = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('mins').textContent  = String(m).padStart(2, '0');
+      document.getElementById('secs').textContent  = String(s).padStart(2, '0');
+    }
+
+    tick(); // run immediately so there's no blank flash on load
+    setInterval(tick, 1000); // then repeat every 1000ms (1 second)
+  </script>
+
+</body>
+</html>
