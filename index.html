@@ -36,9 +36,10 @@
       animation: drift 12s ease-in-out infinite alternate;
     }
     /* Each orb has a different color, size, position, and drift timing */
-    .orb-1 { width: 500px; height: 500px; background: #5b30f6; top: -100px; left: -100px; animation-delay: 0s; }
-    .orb-2 { width: 400px; height: 400px; background: #00d4ff; bottom: -80px; right: -80px; animation-delay: -4s; }
-    .orb-3 { width: 300px; height: 300px; background: #ff3cac; top: 40%; left: 60%; animation-delay: -8s; }
+    /* Orb colors changed to blue/gray — cool steel palette */
+    .orb-1 { width: 500px; height: 500px; background: #1a6cf5; top: -100px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: #4a90b8; bottom: -80px; right: -80px; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: #6b7f99; top: 40%; left: 60%; animation-delay: -8s; }
 
     @keyframes drift {
       from { transform: translate(0, 0) scale(1); }
@@ -66,7 +67,7 @@
       font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #00d4ff;
+      color: #5b9bd5; /* steel blue accent */
       margin-bottom: 24px;
       opacity: 0.9;
     }
@@ -79,7 +80,7 @@
       letter-spacing: -0.02em;
       margin-bottom: 20px;
       /* Gradient text effect */
-      background: linear-gradient(135deg, #ffffff 0%, #a78bfa 60%, #00d4ff 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #a8c4e0 50%, #5b9bd5 100%); /* white → light blue → steel blue */
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -113,12 +114,12 @@
       transition: border-color 0.2s;
     }
     .notify-form input::placeholder { color: rgba(232, 234, 240, 0.3); }
-    .notify-form input:focus { border-color: rgba(0, 212, 255, 0.5); }
+    .notify-form input:focus { border-color: rgba(91, 155, 213, 0.6); }
 
     /* Notify button */
     .notify-form button {
       padding: 14px 24px;
-      background: linear-gradient(135deg, #5b30f6, #00d4ff);
+      background: linear-gradient(135deg, #1a6cf5, #4a90b8); /* deep blue → steel blue */
       border: none;
       border-radius: 12px;
       color: #fff;
@@ -182,7 +183,7 @@
       text-decoration: none;
       transition: color 0.2s;
     }
-    .socials a:hover { color: #00d4ff; }
+    .socials a:hover { color: #5b9bd5; }
 
     /* Mobile: stack the form vertically */
     @media (max-width: 480px) {
